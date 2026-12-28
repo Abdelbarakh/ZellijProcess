@@ -1,0 +1,33 @@
+import {describe,it,expect} from 'vitest';
+import {analyze,demoEvents,duration,filterCases,median,parseEventLog,replayAt,toCSV,exportSummary} from '../src/mining';
+const csv='case_id,activity,timestamp,department\nA,Start,2025-01-01T00:00:00Z,Ops\nA,Approval,2025-01-01T04:00:00Z,Ops\nA,End,2025-01-01T06:00:00Z,Ops\nB,Start,2025-01-01T00:00:00Z,QA\nB,Approval,2025-01-01T08:00:00Z,QA\nB,Approval,2025-01-01T10:00:00Z,QA\nB,End,2025-01-01T12:00:00Z,QA';
+describe('event log parsing',()=>{
+ it('parses valid CSV and UTC timestamps',()=>{const e=parseEventLog(csv);expect(e).toHaveLength(7);expect(e[0].time).toBe(Date.UTC(2025,0,1));});
+ it('parses quoted CSV, commas and aliases',()=>{expect(parseEventLog('case,activity,time\n1,"Review, invoice",2025-01-01 03:00')[0].activity).toBe('Review, invoice');});
+ it('accepts timezone offsets',()=>{expect(parseEventLog('case_id,activity,timestamp\n1,A,2025-01-01T04:00:00+02:00')[0].time).toBe(Date.UTC(2025,0,1,2));});
+ it('rejects missing required columns',()=>expect(()=>parseEventLog('case_id,activity\n1,A')).toThrow('Required columns'));
+ it('rejects empty records',()=>expect(()=>parseEventLog('case_id,activity,timestamp\n')).toThrow());
+ it('rejects impossible dates',()=>expect(()=>parseEventLog('case_id,activity,timestamp\n1,A,2025-02-31T00:00:00Z')).toThrow('Invalid event'));
+ it('rejects malformed rows',()=>expect(()=>parseEventLog('case_id,activity,timestamp\n1,A')).toThrow('Invalid event'));
+ it('rejects oversize input',()=>expect(()=>parseEventLog('x'.repeat(5*1024*1024+1))).toThrow('5 MB'));
+ it('rejects over 40 activities',()=>expect(()=>parseEventLog('case_id,activity,timestamp\n'+Array.from({length:41},(_,i)=>'1,A'+i+',2025-01-01').join('\n'))).toThrow('40 distinct'));
+ it('rejects overlong labels',()=>expect(()=>parseEventLog('case_id,activity,timestamp\n1,'+'A'.repeat(81)+',2025-01-01')).toThrow());
+});
+describe('mining',()=>{
+ const e=parseEventLog(csv);
+ const a=analyze(e);
+ it('groups cases and calculates median duration',()=>{expect(a.traces).toHaveLength(2);expect(a.duration).toBe(9*3600000);});
+ it('discovers exact directly follows counts including self loops',()=>{expect(a.transitions.find(x=>x.source==='Start'&&x.target==='Approval')?.count).toBe(2);expect(a.transitions.find(x=>x.source==='Approval'&&x.target==='Approval')?.count).toBe(1);});
+ it('counts unique cases separately from event counts',()=>{expect(a.activities.find(x=>x.name==='Approval')?.cases).toBe(2);expect(a.activities.find(x=>x.name==='Approval')?.count).toBe(3);});
+ it('calculates median incoming elapsed time',()=>{expect(a.bottleneck?.name).toBe('Approval');expect(a.bottleneck?.medianGap).toBe(4*3600000);});
+ it('detects rework and exact path variants',()=>{expect(a.reworkCases).toBe(1);expect(a.variants).toHaveLength(2);});
+ it('filters whole cases by department',()=>{expect(filterCases(e,'QA',null)).toHaveLength(4);});
+ it('filters exact variant',()=>expect(filterCases(e,'All',a.variants.find(x=>x.repeated)!.id)).toHaveLength(4));
+ it('sorts shuffled per-case times',()=>{expect(analyze([...e].reverse()).traces.find(t=>t.id==='A')?.events.map(x=>x.activity)).toEqual(['Start','Approval','End']);});
+ it('replays by event time',()=>{expect(replayAt(e,0).events).toHaveLength(2);expect(replayAt(e,1).events).toHaveLength(7);expect(replayAt(e,.5).events).toHaveLength(4);});
+ it('handles empty analysis',()=>{expect(analyze([]).activities).toHaveLength(0);expect(replayAt([],0).events).toEqual([]);});
+ it('exports JSON and CSV roundtrip',()=>{expect(JSON.parse(exportSummary(a)).cases).toBe(2);expect(parseEventLog(toCSV(e))).toHaveLength(7);});
+ it('neutralizes spreadsheet formulas on CSV export',()=>{const unsafe=[{caseId:'=1+1',activity:'A',time:0,department:'Ops',index:0}];expect(toCSV(unsafe)).toContain("'=1+1");});
+ it('creates deterministic synthetic demo',()=>{const d=analyze(demoEvents());expect(d.traces).toHaveLength(1240);expect(d.activities).toHaveLength(6);expect(d.variants).toHaveLength(3);expect(d.bottleneck?.name).toBe('Approval');});
+ it('formats median and duration',()=>{expect(median([3,1,2,4])).toBe(2.5);expect(duration(3600000)).toBe('1.0 h');});
+});

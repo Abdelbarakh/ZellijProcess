@@ -1,0 +1,45 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { mkdir, readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const url='http://127.0.0.1:5181';
+const server=spawn('python3',['-m','http.server','5181','--bind','127.0.0.1','--directory','dist'],{stdio:'ignore'});
+let browser;
+try {
+  for(let i=0;i<50;i++){try{if((await fetch(url)).ok)break}catch{} await new Promise(r=>setTimeout(r,150));}
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
+  await mkdir('assets/screenshots',{recursive:true});
+  const page=await browser.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1,acceptDownloads:true});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(url);await page.locator('.react-flow__node').first().waitFor();
+  await page.waitForTimeout(600);
+  assert.match(await page.locator('.metric-strip').innerText(),/1,240/);
+  await page.screenshot({path:'assets/screenshots/desktop-dark.png'});
+  await page.getByRole('button',{name:'Light mode'}).click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  await page.waitForTimeout(250);await page.screenshot({path:'assets/screenshots/desktop-light.png'});
+  await page.getByRole('button',{name:/Variant 01/}).click();
+  assert.doesNotMatch(await page.locator('.metric-strip').innerText(),/1,240/);
+  await page.getByRole('button',{name:'Reset',exact:true}).click();
+  await page.locator('input[type=file]').setInputFiles({name:'test.csv',mimeType:'text/csv',buffer:Buffer.from('case_id,activity,timestamp,department\nA,Open,2026-01-01T10:00:00Z,Ops\nA,Close,2026-01-01T12:00:00Z,Ops\nB,Open,2026-01-02T10:00:00Z,IT\nB,Close,2026-01-02T11:00:00Z,IT\n')});
+  await page.getByRole('heading',{name:'test',exact:true}).waitFor();await page.waitForTimeout(350);
+  assert.match(await page.locator('.metric-strip').innerText(),/2/);
+  assert.equal(await page.locator('.react-flow__node').count(),2);
+  await page.locator('.react-flow__node').filter({hasText:'Close'}).click();
+  assert.equal(await page.locator('.inspector h2').innerText(),'Close');
+  await page.getByRole('button',{name:'Reset replay'}).click();await page.getByRole('button',{name:'Play replay'}).click();await page.waitForTimeout(350);
+  assert.ok(Number(await page.getByRole('slider').inputValue())>0);
+  await page.getByRole('button',{name:'Pause replay'}).click();
+  await page.getByRole('button',{name:'Export',exact:true}).click();
+  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Filtered CSV'}).click();
+  const csv=await readFile(await (await download).path(),'utf8');assert.match(csv,/Open/);
+  await page.getByRole('button',{name:'Load example log'}).click();
+  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Dark mode'}).click();await page.waitForTimeout(600);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  await page.screenshot({path:'assets/screenshots/mobile-dark.png',fullPage:true});
+  await page.getByRole('button',{name:'Light mode'}).click();await page.waitForTimeout(250);
+  await page.screenshot({path:'assets/screenshots/mobile-light.png',fullPage:true});
+  await page.getByRole('button',{name:'Filters & variants'}).click();assert.ok(await page.locator('.filters.expanded').isVisible());
+  assert.deepEqual(errors,[]);
+  console.log('Browser smoke passed: import, graph, filters, replay, export, themes, mobile layout.');
+} finally {await browser?.close();server.kill();}

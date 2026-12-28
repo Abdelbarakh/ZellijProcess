@@ -1,2 +1,107 @@
 # ZellijProcess
-An interactive process mining workbench for discovering business workflows, analyzing bottlenecks, and replaying event logs.
+
+**Discover business workflows from event logs. Inspect bottlenecks. Replay the process.**
+
+A browser-based process mining workbench for operations, quality engineering and business process analysis. Import your own CSV or explore the synthetic purchase-to-pay example. No account, API key, server or AI model needed.
+
+![Desktop workbench — dark theme](assets/screenshots/desktop-dark.png)
+
+[Light theme](assets/screenshots/desktop-light.png) · [Mobile dark](assets/screenshots/mobile-dark.png) · [Mobile light](assets/screenshots/mobile-light.png)
+
+## What it does
+
+- Discover a directly-follows graph from timestamped events grouped by case.
+- Explore process variants, activity distributions, transition frequency, elapsed-time gaps and repeated activities.
+- Filter complete cases by department or variant.
+- Replay historical events on an interactive timeline; inspect individual activities.
+- Export filtered event logs (CSV) and analysis summaries (JSON).
+- Work with local data and switch between light and dark themes.
+
+## Run locally
+
+Requires Node.js 22+ and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open the localhost URL printed by Vite. You can also build a static deployment with `npm run build`.
+
+## Import your own data
+
+Choose **Import event log** and select a UTF-8 CSV with these columns:
+
+```csv
+case_id,activity,timestamp,department
+P-001,Request created,2026-01-01T08:00:00Z,Procurement
+P-001,Approval,2026-01-01T10:00:00Z,Quality
+P-001,Payment sent,2026-01-01T13:00:00Z,Finance
+```
+
+Department is optional. Timestamps must be ISO-style; timestamps without offsets are interpreted as UTC. Limits: 5 MB, 30,000 events, 40 distinct activities. The initial data is synthetic, not a customer's data. Imported datasets replace the sample and stay in the current browser session.
+
+## Use cases
+
+| Use case | What to inspect |
+|---|---|
+| Procurement | Purchase-order approval intervals and alternate routes |
+| IT service management | Ticket handoffs and resolution lead time |
+| Quality management | Repeated inspection or corrective-action steps |
+| Production logistics | Recorded movement and handoff delays |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  CSV[Local CSV] --> Validation[Parse and validate]
+  Sample[Synthetic example] --> Engine
+  Validation --> Engine[Process mining engine]
+  Engine --> Cases[Case traces and variants]
+  Cases --> Graph[Directly-follows graph]
+  Cases --> Metrics[Elapsed-time metrics]
+  Cases --> Replay[Time replay]
+  Graph --> UI[React workbench]
+  Metrics --> UI
+  Replay --> UI
+  UI --> Export[Local CSV / JSON export]
+```
+
+```text
+ZellijProcess/
+├── src/
+│   ├── mining.ts        # CSV parsing, case traces, graph, metrics
+│   ├── App.tsx          # Interactive workbench
+│   ├── style.css        # Responsive light/dark design
+│   └── main.tsx         # React entry
+├── tests/              # Mining engine unit tests
+├── scripts/            # Automated browser smoke test
+├── assets/screenshots/ # Actual rendered UI
+├── docs/               # Architecture and security
+└── .github/workflows/  # CI and static deployment
+```
+
+Built with TypeScript, React, React Flow, Papa Parse, Vite, Vitest and Playwright. The mining engine is independent from the UI; processing runs in the browser, not in an API service.
+
+## Tests
+
+```bash
+npm test
+npm run build
+npx playwright install chromium
+npm run test:browser
+```
+
+Browser smoke tests cover importing data, filtering, inspecting activities, replay, download, theme switching and mobile layout. Python 3 is used only to serve the static build during browser tests.
+
+## Deploy on GitHub Pages
+
+In repository Settings → Pages, select **GitHub Actions** as source. Then open Actions → Deploy static app → Run workflow. No backend is required.
+
+## Important limits
+
+A gap between consecutive timestamped events is elapsed time, not evidence of actual queue time. Repeated activities are a heuristic, not necessarily errors. The map is a directly-follows graph rather than a discovered BPMN model; immediate self-repeats are counted in metrics but not drawn as edges. This is exploratory analysis, not a conformance checker. No production authentication, durable storage or LLM integration.
+
+See [architecture](docs/ARCHITECTURE.md) and [security](docs/SECURITY.md).
+
+MIT license.
