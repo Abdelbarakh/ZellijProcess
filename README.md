@@ -1,6 +1,14 @@
-# ZellijProcess
-
-**Discover business workflows from event logs. Inspect bottlenecks. Replay the process.**
+<p align="center"><img src="assets/logo.png" width="120" alt="ZellijProcess pixel mosaic logo"></p>
+<h1 align="center">ZellijProcess</h1>
+<p align="center"><strong>Discover business workflows. Inspect bottlenecks. Replay the process.</strong></p>
+<p align="center">
+  <a href="https://abdelbarakh.github.io/ZellijProcess/"><img src="https://img.shields.io/badge/Live%20App-Open-0D9488?style=flat-square" alt="Open live app"></a>
+  <a href="https://github.com/Abdelbarakh/ZellijProcess/actions/workflows/ci.yml"><img src="https://github.com/Abdelbarakh/ZellijProcess/actions/workflows/ci.yml/badge.svg" alt="CI tests"></a>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white&amp;style=flat-square" alt="TypeScript">
+  <img src="https://img.shields.io/badge/React-20232A?logo=react&amp;logoColor=61DAFB&amp;style=flat-square" alt="React">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-EFB34D?style=flat-square" alt="MIT License"></a>
+</p>
+<p align="center"><a href="https://abdelbarakh.github.io/ZellijProcess/"><strong>Launch web app</strong></a> · <a href="#import-your-own-data">Import your data</a> · <a href="#architecture">Architecture</a></p>
 
 A browser-based process mining workbench for operations, quality engineering and business process analysis. Import your own CSV or explore the synthetic purchase-to-pay example. No account, API key, server or AI model needed.
 

@@ -1,6 +1,16 @@
 name: Deploy static app
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "assets/logo.png"
+      - "index.html"
+      - "package*.json"
+      - "vite.config.ts"
+      - "tsconfig.json"
+      - ".github/workflows/pages.yml"
 permissions:
   contents: read
   pages: write

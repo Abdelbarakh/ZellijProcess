@@ -12,3 +12,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .react-flow{--xy-background-color:var(--canvas)!important;background:var(--canvas)!important}
 @media(max-width:600px){.app{display:flex;flex-direction:column}.workbench{display:contents}.topbar{order:0}.sidebar{order:1}.main-canvas{order:2}.replay-bar{order:3;position:static;box-shadow:none}.inspector{order:4}}
+
+.brand-logo{display:block;width:40px;height:40px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}

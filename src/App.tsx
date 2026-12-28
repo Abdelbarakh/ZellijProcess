@@ -21,7 +21,7 @@ const nodeTypes={process:ProcessCard};
 const iconSize=17;
 const pct=(x:number,y:number)=>y?Math.round(100*x/y):0;
 function download(name:string,data:string,type:string){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function Mosaic(){return <span className="mosaic" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i}/>)}</span>}
+function Mosaic(){return <img className="brand-logo" src={new URL("../assets/logo.png",import.meta.url).href} alt="" aria-hidden="true"/>}
 function Metric({icon,label,value,detail}:{icon:React.ReactNode;label:string;value:string;detail?:string}){return <div className="metric"><span className="metric-icon">{icon}</span><div><span className="metric-label">{label}</span><strong>{value}</strong>{detail&&<small>{detail}</small>}</div></div>}
 function Histogram({values}:{values:number[]}){
   if(!values.length)return <p className="muted">No previous event for this activity.</p>;
