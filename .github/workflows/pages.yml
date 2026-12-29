@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "site/**"
+      - "assets/screenshots/**"
       - "assets/logo.png"
       - "index.html"
       - "package*.json"
@@ -34,6 +36,13 @@ jobs:
       - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5
+      - name: Package SEO project overview
+        run: |
+          mkdir -p dist/about
+          cp site/index.html dist/about/index.html
+          cp site/sitemap.xml dist/sitemap.xml
+          cp --parents assets/logo.png assets/screenshots/desktop-dark.png assets/screenshots/desktop-light.png assets/screenshots/mobile-light.png dist/about
+          test -s dist/about/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
