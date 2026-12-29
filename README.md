@@ -16,6 +16,10 @@ A browser-based process mining workbench for operations, quality engineering and
 
 [Light theme](assets/screenshots/desktop-light.png) · [Mobile dark](assets/screenshots/mobile-dark.png) · [Mobile light](assets/screenshots/mobile-light.png)
 
+
+**Zellij Studio · [Project website](https://abdelbarakh.github.io/ZellijProcess/about/)** · [Share feedback](https://github.com/Abdelbarakh/ZellijProcess/issues)
+
+
 ## What it does
 
 - Discover a directly-follows graph from timestamped events grouped by case.
