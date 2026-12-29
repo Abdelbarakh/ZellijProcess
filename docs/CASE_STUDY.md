@@ -53,9 +53,9 @@ These are observable design tradeoffs from the implementation and documentation,
 
 ## Results and reproducibility
 
-Historical quality run: 24 Vitest tests passed; mining.ts line coverage 100% and branch coverage 89.52% (98.13% statements). Separate CI on the same recorded revision failed TypeScript build with TS2322 in App.tsx after tests passed. No runtime/load benchmark.
+Current documentation-only revision: 24 Vitest tests passed; mining.ts line coverage 100% and branch coverage 89.52% (98.13% statements). Application CI passed the TypeScript build and browser smoke (import, graph, filters, replay, export, themes and mobile layout). An earlier run at a different revision failed TypeScript build with TS2322 in App.tsx; the later run confirms current operation, not a new code fix. No runtime/load benchmark.
 
-Evidence: [Engineering workflow run](https://github.com/Abdelbarakh/ZellijProcess/actions/runs/52433216085) · [Application CI run](https://github.com/Abdelbarakh/ZellijProcess/actions/runs/52433216096) · [Engineering details](ENGINEERING.md). These are scoped recorded results, not customer or production outcomes. A passing test does not prove security or complete application coverage. No claimed adoption, revenue or time savings.
+Evidence: [Engineering workflow run](https://github.com/Abdelbarakh/ZellijProcess/actions/runs/52447045959) · [Application CI run](https://github.com/Abdelbarakh/ZellijProcess/actions/runs/52447046053) · [Engineering details](ENGINEERING.md). These are scoped recorded results, not customer or production outcomes. A passing test does not prove security or complete application coverage. No claimed adoption, revenue or time savings.
 
 To reproduce, clone the repository, use the reviewed revision above and execute from its root in an isolated environment. No private credentials or external sends are required for these checks.
 
@@ -67,17 +67,17 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The build and browser smoke commands are deliberately listed even though the recorded build failed; results must not be inferred from the passing mining suite.
+The current CI reran the build and browser smoke after the documentation commit; both passed.
 
 ## Known limitations and security considerations
 
-Historical CI evidence is from a recorded revision, not a claim that current main builds. Elapsed gaps are not actual waiting times; direct follows are not causation. Dense graphs and maximum-sized logs may be slow on phones; no worker thread or performance study.
+Elapsed gaps are not actual waiting times; direct follows are not causation. Dense graphs and maximum-sized logs may be slow on phones; no worker thread or performance study.
 
 [Security policy](../SECURITY.md) · [Engineering checks](ENGINEERING.md)
 
 ## Future improvements
 
-Resolve and reverify the TypeScript build, benchmark large event logs, validate usability against real authorized process data and consider worker-based mining. These are proposed improvements, not shipped capabilities.
+Benchmark large event logs, validate usability against real authorized process data and consider worker-based mining. These are proposed improvements, not shipped capabilities.
 
 ## Application evidence
 
