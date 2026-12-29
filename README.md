@@ -136,3 +136,8 @@ MIT license.
 [Architecture](docs/ARCHITECTURE.md) · [Engineering checks](docs/ENGINEERING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 The workflow badge reflects actual check status; coverage and audit reports are available in individual runs. This remains a research preview.
+
+
+## Portfolio review
+
+[Portfolio case study](https://abdelbarakh.github.io/case-studies/zellijprocess/) · [QA snapshot and limitations](docs/CASE_STUDY.md#portfolio-qa-snapshot--29-december-2026) · [Current CI and deployments](https://github.com/Abdelbarakh/ZellijProcess/actions)

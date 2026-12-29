@@ -84,3 +84,16 @@ Benchmark large event logs, validate usability against real authorized process d
 ![Existing application capture from project repository; synthetic/demo data](../assets/screenshots/desktop-dark.png)
 
 Existing application capture from the repository. It may show the full local edition rather than the separate browser implementation; it is not production evidence.
+
+
+## Portfolio QA snapshot — 29 December 2026
+
+Reviewed commit [`f77a8bb62803`](https://github.com/Abdelbarakh/ZellijProcess/commit/f77a8bb628030d6d24cd2891b49d7ba9e0e3d2df). These are observed workflow outcomes for that commit, not a guarantee of current or production reliability.
+
+- [Engineering quality](https://github.com/Abdelbarakh/ZellijProcess/actions/runs/52546126923): **success**.
+- [Deploy static app](https://github.com/Abdelbarakh/ZellijProcess/actions/runs/52546126882): **success**.
+- [Tests and browser screenshots](https://github.com/Abdelbarakh/ZellijProcess/actions/runs/52546126953): **success**.
+
+Successful CI is evidence of the exercises actually covered by those jobs, not proof of production readiness.
+
+[Portfolio case study](https://abdelbarakh.github.io/case-studies/zellijprocess/) · [Engineering checks](ENGINEERING.md) · [Current Actions](https://github.com/Abdelbarakh/ZellijProcess/actions)
