@@ -121,3 +121,8 @@ A gap between consecutive timestamped events is elapsed time, not evidence of ac
 See [architecture](docs/ARCHITECTURE.md) and [security](docs/SECURITY.md).
 
 MIT license.
+
+
+## Preview releases
+
+[Public pre-releases and source archives](https://github.com/Abdelbarakh/ZellijProcess/releases) · [Release notes](docs/RELEASE_PREVIEW.md). The animated screenshot preview, when published, is attached to the pre-release; the browser application remains available from the live demo link above.
