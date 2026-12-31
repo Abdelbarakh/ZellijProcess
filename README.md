@@ -26,6 +26,10 @@ A browser-based process mining workbench for operations, quality engineering and
 **Zellij Studio · [Project website](https://abdelbarakh.github.io/ZellijProcess/about/)** · [Share feedback](https://github.com/Abdelbarakh/ZellijProcess/issues)
 
 
+<!-- technical-navigation:start -->
+**Engineering & technical documentation:** [Engineering quality](docs/ENGINEERING.md) · [Architecture & data flow](docs/ARCHITECTURE.md) · [Inline workflow diagram](#architecture) · [Engineering case study](docs/CASE_STUDY.md) · [Security](docs/SECURITY.md) · [CI & build status](https://github.com/Abdelbarakh/ZellijProcess/actions) · [Tests & verification](#tests)
+<!-- technical-navigation:end -->
+
 <!-- platform-access:start -->
 ## Downloads & quick install
 
