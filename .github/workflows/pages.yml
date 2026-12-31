@@ -43,7 +43,7 @@ jobs:
           cp site/sitemap.xml dist/sitemap.xml
           cp --parents assets/logo.png assets/screenshots/desktop-dark.png assets/screenshots/desktop-light.png assets/screenshots/mobile-light.png dist/about
           test -s dist/about/index.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
       - uses: actions/deploy-pages@v4
